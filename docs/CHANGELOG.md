@@ -100,6 +100,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 - A new strict `TranslationCatalogueTest` fails on a non-en locale missing a key, on a non-en value identical to English (any length, placeholders included; values without letters are skipped) unless allow-listed per locale (brands, units, protocols, loanwords, true cognates), and on stale allow-list entries. No translation changed.
 - PHPDoc added to 23 public methods that had none (`make validate-phpdoc` failed on them): the manager registry, the after-commit dispatcher, the entity manager transaction hooks, the personal data export provider, resolver and eraser, and `LegalDocumentPortability::import()`. Docblocks only, no behaviour change.
+- Demo: Symfony 8.2.
 
 ## [1.15.3] - 2026-11-21
 
