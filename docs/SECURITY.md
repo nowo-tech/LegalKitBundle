@@ -103,6 +103,9 @@ released as patch versions of the supported line ([`.github/SECURITY.md`](../.gi
   escape yourself.
 - Extra `sanitizer.allowed_elements` widen the attack surface — keep them minimal. `class` values are free (operators
   are trusted): an operator could position a link over the page with utility classes of the host CSS framework.
+- Runtime `cache_max_age` / `cache_shared_max_age` (1.16) only shorten what the configuration allows (applies only
+  while the configured value > 0): a stored value cannot turn on `max-age` (1.16.1, ZJT-L1) nor shared caching.
+- After editing a legal text, purge the CDN / reverse proxy: shared copies live until `s-maxage` expires (ZJT-I1).
 - Legal content: counsel review (REQ-CC-010); the placeholder gate is only an engineering check.
 
 ## AI security audit

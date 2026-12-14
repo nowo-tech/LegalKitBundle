@@ -51,6 +51,40 @@ final class RuntimeSettingsPublicCacheTest extends KernelTestCase
         $cacheControl = (string) $client->getResponse()->headers->get('Cache-Control');
         self::assertStringContainsString('private', $cacheControl);
         self::assertStringNotContainsString('s-maxage', $cacheControl);
-        self::assertStringContainsString('max-age=60', $cacheControl);
+        self::assertStringNotContainsString('max-age=60', $cacheControl, 'configured max_age 0: a stored value cannot add max-age');
+        self::assertStringContainsString('max-age=0', $cacheControl);
+    }
+
+    public function testThePortNeverTurnsMaxAgeOn(): void
+    {
+        // Configured max_age 0 (the default): a stored value cannot add a browser max-age.
+        $kernel   = $this->bootKernel([], ['mutable_settings']);
+        $client   = $this->client($kernel);
+        $provider = $kernel->getContainer()->get(MutableLegalKitConfigProvider::class);
+        self::assertInstanceOf(MutableLegalKitConfigProvider::class, $provider);
+        $provider->config = new LegalKitConfig(31_536_000, 0);
+
+        $client->request('GET', '/legal/notice');
+        $cacheControl = (string) $client->getResponse()->headers->get('Cache-Control');
+        self::assertStringContainsString('private', $cacheControl);
+        // Symfony's own revalidating default, never the stored one-year lifetime.
+        self::assertStringContainsString('max-age=0', $cacheControl);
+        self::assertStringNotContainsString('max-age=31536000', $cacheControl);
+    }
+
+    public function testThePortCanShortenOrZeroMaxAge(): void
+    {
+        $kernel   = $this->bootKernel(['public' => ['cache' => ['max_age' => 600]]], ['mutable_settings']);
+        $client   = $this->client($kernel);
+        $provider = $kernel->getContainer()->get(MutableLegalKitConfigProvider::class);
+        self::assertInstanceOf(MutableLegalKitConfigProvider::class, $provider);
+
+        $provider->config = new LegalKitConfig(30, 0);
+        $client->request('GET', '/legal/notice');
+        self::assertStringContainsString('max-age=30', (string) $client->getResponse()->headers->get('Cache-Control'));
+
+        $provider->config = new LegalKitConfig(0, 0);
+        $client->request('GET', '/legal/notice');
+        self::assertStringContainsString('max-age=0', (string) $client->getResponse()->headers->get('Cache-Control'));
     }
 }
