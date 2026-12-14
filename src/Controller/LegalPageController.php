@@ -43,8 +43,9 @@ use function substr;
  *
  * 1.16 (REQ-RUNTIME-004): both lifetimes are asked from {@see LegalKitConfigProviderInterface} on every page view, so a
  * value saved in the database applies to the next request. Whether shared caches may store a page stays env-only: the
- * shared lifetime from the port applies only while the configured `public.cache.shared_max_age` is above 0, so a
- * stored value can shorten or switch off shared caching but never switch it on.
+ * shared lifetime from the port applies only while the configured `public.cache.shared_max_age` is above 0, and the
+ * browser lifetime only while the configured `public.cache.max_age` is above 0, so a stored value can shorten or
+ * switch off caching but never switch it on.
  *
  * @author Héctor Franco Aceituno <hectorfranco@nowo.tech>
  * @copyright 2026 Nowo.tech
@@ -176,10 +177,11 @@ final readonly class LegalPageController
         // The optional header (1.7) drops the sign-in link for a signed-in user: that variant stays private even
         // without a session (HTTP basic, stateless authenticators), so a shared cache only ever stores the guest one.
         $userVariant = $this->header?->hidesSignInForCurrentUser() ?? false;
-        // REQ-RUNTIME-004: the lifetimes come from the port on every view; the switch for shared caches stays the
-        // configured value (env-only), so a value from the database can never make a private page public.
+        // REQ-RUNTIME-004: the lifetimes come from the port on every view; the switches stay the configured values
+        // (env-only): a value from the database can never make a private page public nor turn on a browser
+        // max-age (a signed-in render under a stateless authenticator would stay on a shared device).
         $settings     = $this->settings?->current();
-        $maxAge       = $settings->maxAge ?? $this->maxAge;
+        $maxAge       = $this->maxAge > 0 ? ($settings->maxAge ?? $this->maxAge) : 0;
         $sharedMaxAge = $this->sharedMaxAge > 0 ? ($settings->sharedMaxAge ?? $this->sharedMaxAge) : 0;
         if ($sharedMaxAge > 0 && !$request->hasPreviousSession() && !$userVariant) {
             $response->setPublic();

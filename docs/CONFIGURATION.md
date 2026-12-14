@@ -212,8 +212,9 @@ identity set `builtin_markers: false` and list their own `extra_markers`. Unreso
 
 `Cache-Control: private` by default; `shared_max_age > 0` makes the response public with `s-maxage`. `Last-Modified`
 follows the stored row. Since 1.16 both lifetimes are asked from the [settings port](#runtime-settings-req-runtime-004)
-on every view (clamped to 0..31536000 s); a value from the port can shorten or switch off shared caching, never switch
-it on. `layout_template` replaces the UiKit guest layout for these pages only.
+on every view (clamped to 0..31536000 s); a value from the port can shorten or switch off caching, never switch it on
+(1.16.1: also for `max_age`). After editing a legal text, purge the CDN or reverse proxy yourself when shared caching
+is on: a shared copy lives until `s-maxage` expires and the bundle cannot purge it. `layout_template` replaces the UiKit guest layout for these pages only.
 
 `public.prose_class` adds classes to the public `<article class="nowo-legal-doc">`: the host's own prose classes, or
 `nowo-legal-doc--typography`, the bundle's document typography (loaded with `css/nowo-legal-kit.css`):
@@ -388,10 +389,11 @@ every value to 0..31536000 seconds and turns a value that is not an integer into
 trusted. The same list is exposed in code as `LegalKitSettings::SETTINGS` / `settings()`, and
 `LegalKitSettings::runtimeKeys()` lists the keys the port serves.
 
-**Shared caching stays an env-only switch.** Whether a shared cache (CDN, reverse proxy) may store a legal page at all is
+**Caching stays an env-only switch (1.16.1: for both lifetimes).** Whether a shared cache (CDN, reverse proxy) may store a legal page at all is
 decided by the configured `public.cache.shared_max_age`: only while it is above 0 does the shared lifetime from the port
 apply. A stored value can shorten the lifetime or switch shared caching off (0), never switch it on for a host that
-configured private pages (the layout may show the signed-in user).
+configured private pages (the layout may show the signed-in user). The same holds for `max_age`: with a configured 0
+a stored value cannot add `max-age`, so a signed-in render is never kept by the browser.
 
 ### Settings table
 
@@ -399,8 +401,8 @@ configured private pages (the layout may show the signed-in user).
 
 | Key | Configuration | Type and range | Default | Secret | Env-only |
 | --- | --- | --- | --- | --- | --- |
-| `cache_max_age` | `public.cache.max_age` | int, 0..31536000 s (a stored non-integer falls back to the configured value) | `0` | no | no |
-| `cache_shared_max_age` | `public.cache.shared_max_age` | int, 0..31536000 s; applies only while the configured value is above 0 | `0` | no | no (the on/off switch is the configured value) |
+| `cache_max_age` | `public.cache.max_age` | int, 0..31536000 s; applies only while the configured value > 0 (a stored non-integer falls back to the configured value) | `0` | no | no |
+| `cache_shared_max_age` | `public.cache.shared_max_age` | int, 0..31536000 s; applies only while the configured value > 0 | `0` | no | no (the on/off switch is the configured value) |
 
 **Env-only (rule 6): read when the container is built, never from the database.** The bundle owns no secret and makes
 no outbound request.

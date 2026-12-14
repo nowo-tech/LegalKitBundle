@@ -7,31 +7,32 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 ## Table of contents
 
 - [[Unreleased]](#unreleased)
+  - [Fixed](#fixed)
 - [[1.16.0] - 2026-12-14](#1160---2026-12-14)
   - [Added](#added)
 - [[1.15.4] - 2026-12-13](#1154---2026-12-13)
   - [Changed](#changed)
-  - [Fixed](#fixed)
+  - [Fixed](#fixed-1)
 - [[1.15.3] - 2026-11-21](#1153---2026-11-21)
   - [Changed](#changed-1)
 - [[1.15.2] - 2026-11-20](#1152---2026-11-20)
-  - [Fixed](#fixed-1)
-- [[1.15.1] - 2026-11-20](#1151---2026-11-20)
   - [Fixed](#fixed-2)
-- [[1.15.0] - 2026-11-20](#1150---2026-11-20)
+- [[1.15.1] - 2026-11-20](#1151---2026-11-20)
   - [Fixed](#fixed-3)
+- [[1.15.0] - 2026-11-20](#1150---2026-11-20)
+  - [Fixed](#fixed-4)
   - [Tests](#tests)
   - [Changed](#changed-2)
 - [[1.14.0] - 2026-11-19](#1140---2026-11-19)
   - [Added](#added-1)
-  - [Fixed](#fixed-4)
+  - [Fixed](#fixed-5)
   - [Changed](#changed-3)
   - [Documentation](#documentation)
 - [[1.13.2] - 2026-11-13](#1132---2026-11-13)
-  - [Fixed](#fixed-5)
+  - [Fixed](#fixed-6)
   - [Changed](#changed-4)
 - [[1.13.1] - 2026-11-13](#1131---2026-11-13)
-  - [Fixed](#fixed-6)
+  - [Fixed](#fixed-7)
 - [[1.13.0] - 2026-11-12](#1130---2026-11-12)
   - [Added](#added-2)
 - [[1.12.0] - 2026-11-11](#1120---2026-11-11)
@@ -40,7 +41,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
   - [Deprecated](#deprecated)
   - [Tests](#tests-1)
 - [[1.11.1] - 2026-11-11](#1111---2026-11-11)
-  - [Fixed](#fixed-7)
+  - [Fixed](#fixed-8)
   - [Tests](#tests-2)
   - [Documentation](#documentation-1)
 - [[1.11.0] - 2026-11-11](#1110---2026-11-11)
@@ -54,7 +55,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
   - [Added](#added-6)
 - [[1.8.0] - 2026-11-09](#180---2026-11-09)
   - [Added](#added-7)
-  - [Fixed](#fixed-8)
+  - [Fixed](#fixed-9)
 - [[1.7.0] - 2026-11-09](#170---2026-11-09)
   - [Added](#added-8)
 - [[1.6.0] - 2026-11-09](#160---2026-11-09)
@@ -73,7 +74,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 - [[1.3.2] - 2026-11-04](#132---2026-11-04)
   - [Security](#security-3)
 - [[1.3.1] - 2026-10-30](#131---2026-10-30)
-  - [Fixed](#fixed-9)
+  - [Fixed](#fixed-10)
 - [[1.3.0] - 2026-10-28](#130---2026-10-28)
   - [Security](#security-4)
 - [[1.2.0] - 2026-10-28](#120---2026-10-28)
@@ -84,14 +85,22 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 - [[1.1.0] - 2026-10-20](#110---2026-10-20)
   - [Added](#added-12)
   - [Changed](#changed-13)
-  - [Fixed](#fixed-10)
+  - [Fixed](#fixed-11)
   - [Security](#security-6)
 - [[1.0.1] - 2026-10-18](#101---2026-10-18)
-  - [Fixed](#fixed-11)
+  - [Fixed](#fixed-12)
 - [[1.0.0] - 2026-10-18](#100---2026-10-18)
   - [Added](#added-13)
 
 ## [Unreleased]
+
+### Fixed
+
+- Audit ZJT-L1 (Low): a `cache_max_age` stored in Instance Settings (1.16.0) could turn on `Cache-Control: private, max-age=N`
+  (up to one year) while the configured `public.cache.max_age` was 0, including for signed-in renders under stateless
+  authenticators (HTTP basic, tokens), which a browser on a shared device could keep. The port's `maxAge` now applies only
+  while the configured value is above 0, like `shared_max_age`; a stored value can still shorten or zero it.
+- Docs (ZJT-I1): purge the CDN after editing a legal text.
 
 ## [1.16.0] - 2026-12-14
 

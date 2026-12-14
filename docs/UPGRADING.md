@@ -45,6 +45,9 @@ This guide lists the changes integrators must apply when upgrading between versi
 
 ## Unreleased
 
+With `public.cache.max_age: 0` (the default) a `cache_max_age` stored in Instance Settings no longer adds `max-age`; set
+the configured value above 0 to allow a stored one (it can then only shorten or zero it). No other change.
+
 ## To 1.16.0
 
 From **1.15.4**:
