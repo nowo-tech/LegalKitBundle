@@ -91,6 +91,24 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ## [Unreleased]
 
+### Added
+
+- Runtime settings through a provider port (REQ-RUNTIME-004): `Nowo\LegalKitBundle\Settings\LegalKitConfigProviderInterface::current(): LegalKitConfig`
+  serves `public.cache.max_age` and `public.cache.shared_max_age`. The public page controller asks it on every page
+  view, so a value saved in the database applies to the next request without a cache clear or a worker restart.
+  `LegalKitConfig` clamps both lifetimes to 0..31536000 seconds and turns a non-integer into 0 (no caching).
+- Shared caching stays an env-only switch: the shared lifetime from the port applies only while the configured
+  `public.cache.shared_max_age` is above 0, so a stored value can shorten or switch off shared caching but never switch
+  it on.
+- `ConfiguredLegalKitConfigProvider` (default: the bundle configuration, the 1.15 behaviour) and, with the new env-only
+  `runtime_settings.source: instance_settings`, `InstanceSettingsLegalKitConfigProvider` and the `legal_kit` Instance
+  Settings section (7 languages). A host can alias the port to its own provider instead.
+- `LegalKitSettings::SETTINGS` / `settings()` / `runtimeKeys()`: the env-style settings with their type, default, secret
+  flag and env-only flag; docs/CONFIGURATION.md has the full table, every configuration key included.
+- `conflict` with `nowo-tech/instance-settings-bundle` < 1.25 and a `suggest` entry for it.
+- `LegalPageController` takes an optional trailing `?LegalKitConfigProviderInterface $settings` constructor argument;
+  without it the constructor values apply as before (no BC break).
+
 ## [1.15.4] - 2026-12-13
 
 ### Changed

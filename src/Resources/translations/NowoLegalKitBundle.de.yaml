@@ -120,3 +120,9 @@ acceptance:
   submit_accept: "Akzeptieren und fortfahren"
   submit_continue: "Fortfahren"
   sign_out: "Abmelden"
+settings:
+  legal_kit:
+    label: "Laufzeiteinstellungen von Legal Kit"
+    intro: "Cache-Lebensdauer der öffentlichen Rechtsseiten. Ein leeres Feld nutzt die Bundle-Konfiguration."
+    cache_max_age: "Browser-Cache-Lebensdauer einer Rechtsseite (Sekunden, 0–31536000; 0 = keine)"
+    cache_shared_max_age: "Lebensdauer im gemeinsamen Cache einer Rechtsseite (Sekunden, 0–31536000; 0 = privat). Gilt nur, solange die Konfiguration gemeinsames Caching erlaubt."

@@ -5,6 +5,7 @@ This guide lists the changes integrators must apply when upgrading between versi
 ## Table of contents
 
 - [Unreleased](#unreleased)
+  - [Runtime settings (REQ-RUNTIME-004, 1.16)](#runtime-settings-req-runtime-004-116)
 - [To 1.15.4](#to-1154)
 - [To 1.15.3](#to-1153)
 - [To 1.15.2](#to-1152)
@@ -42,6 +43,25 @@ This guide lists the changes integrators must apply when upgrading between versi
   - [Deprecations (removed in 2.0)](#deprecations-removed-in-20)
 
 ## Unreleased
+
+### Runtime settings (REQ-RUNTIME-004, 1.16)
+
+Nothing is required: without any change `public.cache.max_age` and `public.cache.shared_max_age` come from the
+configuration as in 1.15.
+
+To serve them from the database, install `nowo-tech/instance-settings-bundle` `^1.25` and set:
+
+```yaml
+nowo_legal_kit:
+    runtime_settings:
+        source: instance_settings
+```
+
+The `legal_kit` section then holds `cache_max_age` and `cache_shared_max_age`; a field left empty keeps the configured
+value. The stored shared lifetime applies only while the configured `public.cache.shared_max_age` is above 0: keep it
+at 0 when your layout must never be stored by a shared cache. To use your own store, alias
+`Nowo\LegalKitBundle\Settings\LegalKitConfigProviderInterface` to your service. A configured lifetime above 31536000
+seconds (one year) is now clamped to that value. See [CONFIGURATION](CONFIGURATION.md#runtime-settings-req-runtime-004).
 
 ## To 1.15.4
 

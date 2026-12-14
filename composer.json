@@ -81,6 +81,7 @@
         "nowo-tech/brand-contracts": "^1.0",
         "nowo-tech/ckeditor5-editor-bundle": "^1.9",
         "nowo-tech/cookie-consent-bundle": "^1.17 || ^2.0",
+        "nowo-tech/instance-settings-bundle": "^1.25",
         "nowo-tech/outbound-url-guard-bundle": "^1.2",
         "nowo-tech/phpstan-frankenphp": "^1.1",
         "nowo-tech/seo-kit-bundle": "^1.14",
@@ -100,12 +101,14 @@
         "vincentlanglet/twig-cs-fixer": "^3.0 || ^4.0"
     },
     "conflict": {
-        "nowo-tech/brand-contracts": "<1.0 || >=2.0"
+        "nowo-tech/brand-contracts": "<1.0 || >=2.0",
+        "nowo-tech/instance-settings-bundle": "<1.25"
     },
     "suggest": {
         "nowo-tech/brand-contracts": "^1.0 — %brand% from a BrandProviderInterface service such as InstanceSettings' brand bridge (nowo_legal_kit.brand, spec 220)",
         "nowo-tech/cookie-consent-bundle": "^1.17 — legal routes prepended to disabled_routes / render_routes, legal_privacy as the modal privacy_route fallback, %cookie_inventory% token from the consent inventory",
         "nowo-tech/ckeditor5-editor-bundle": "^1.9 — CKEditor 5 body widget (editor.type: ckeditor5) and its strict sanitiser as the first pass",
+        "nowo-tech/instance-settings-bundle": "^1.25 — serve public.cache.max_age and public.cache.shared_max_age from the database (runtime_settings.source: instance_settings, REQ-RUNTIME-004)",
         "nowo-tech/outbound-url-guard-bundle": "^1.2 — drop private-network / metadata link and image targets from stored legal HTML",
         "nowo-tech/seo-kit-bundle": "^1.14 — sitemap provider listing every legal page in every locale",
         "nowo-tech/routing-kit-bundle": "^1.10 — locale-prefixed routing of the host (the bundle registers its own default-locale twins and redirects)",

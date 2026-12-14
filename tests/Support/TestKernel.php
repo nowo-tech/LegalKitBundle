@@ -22,6 +22,7 @@ use Nowo\LegalKitBundle\NowoLegalKitBundle;
 use Nowo\LegalKitBundle\Portability\LegalDocumentPortabilityInterface;
 use Nowo\LegalKitBundle\Security\AllowAllLegalKitAccessChecker;
 use Nowo\LegalKitBundle\Seed\LegalSeedProviderInterface;
+use Nowo\LegalKitBundle\Settings\LegalKitConfigProviderInterface;
 use Nowo\LegalKitBundle\Tests\Support\Entity\User;
 use Nowo\LegalKitBundle\Tests\Support\Seed\TestSeedProvider;
 use Nowo\OutboundUrlGuardBundle\NowoOutboundUrlGuardBundle;
@@ -81,9 +82,11 @@ final class TestKernel extends Kernel
      * LEGAL_KIT_TEST_DATABASE_URL (`server_database`, CI job "Subject ids on database servers"; SQLite in memory when
      * the variable is not set), and the 1.12 framework-free twin ports (`ddd_ports`: subject id resolver service
      * `test.legal_kit.subject_id_resolver` and a request exemption voter), and a catch-all default metadata driver on
-     * the host's default manager (`host_default_driver`, what DoctrineBundle 3.4 `auto_discover_entities` does).
+     * the host's default manager (`host_default_driver`, what DoctrineBundle 3.4 `auto_discover_entities` does), and a
+     * host settings port changed between requests (`mutable_settings`: {@see MutableLegalKitConfigProvider}, public,
+     * aliased as LegalKitConfigProviderInterface, REQ-RUNTIME-004).
      */
-    public const array PSEUDO_OPTIONS = ['consent_stub', 'test_seed', 'no_routes', 'host_controllers', 'app_routes', 'brand_provider', 'actor_resolver', 'host_documents', 'user_kit', 'subject_spi', 'server_database', 'ddd_ports', 'host_default_driver'];
+    public const array PSEUDO_OPTIONS = ['consent_stub', 'test_seed', 'no_routes', 'host_controllers', 'app_routes', 'brand_provider', 'actor_resolver', 'host_documents', 'user_kit', 'subject_spi', 'server_database', 'ddd_ports', 'host_default_driver', 'mutable_settings'];
 
     /** Environment variable of the database server (`server_database`). */
     public const string DATABASE_URL_ENV = 'LEGAL_KIT_TEST_DATABASE_URL';
@@ -281,6 +284,10 @@ final class TestKernel extends Kernel
         }
         if (in_array('subject_spi', $this->extraBundles, true)) {
             $container->register('test.legal_kit.personal_data_subjects', TestPersonalDataSubjectResolver::class);
+        }
+        if (in_array('mutable_settings', $this->extraBundles, true)) {
+            $container->register(MutableLegalKitConfigProvider::class, MutableLegalKitConfigProvider::class)->setPublic(true);
+            $container->setAlias(LegalKitConfigProviderInterface::class, MutableLegalKitConfigProvider::class)->setPublic(true);
         }
         if (in_array('consent_stub', $this->extraBundles, true)) {
             $container->register(ConsentStubTwigExtension::class, ConsentStubTwigExtension::class)->addTag('twig.extension');

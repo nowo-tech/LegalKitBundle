@@ -33,6 +33,7 @@ use Nowo\LegalKitBundle\Security\LegalKitAccessCheckerInterface;
 use Nowo\LegalKitBundle\Seed\LegalSeedProviderInterface;
 use Nowo\LegalKitBundle\Seed\LegalSeedRegistry;
 use Nowo\LegalKitBundle\Seed\TwigSeedProvider;
+use Nowo\LegalKitBundle\Settings\LegalKitConfigProviderInterface;
 use Nowo\LegalKitBundle\Token\BuiltinTokenResolver;
 use Nowo\LegalKitBundle\Token\CookieInventoryTokenResolver;
 use Nowo\LegalKitBundle\Token\LegalTokenRenderer;
@@ -140,6 +141,7 @@ return static function (ContainerConfigurator $container): void {
         ->arg('$sharedMaxAge', param('nowo_legal_kit.public.cache.shared_max_age'))
         ->arg('$proseClass', param('nowo_legal_kit.public.prose_class'))
         ->arg('$header', service(LegalPublicHeader::class))
+        ->arg('$settings', service(LegalKitConfigProviderInterface::class))
         ->arg('$dispatcher', service('event_dispatcher'));
 
     $services->set(LegalDocumentAdminController::class)

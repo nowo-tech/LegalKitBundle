@@ -16,6 +16,7 @@ use Nowo\LegalKitBundle\Event\LegalPageRenderEvent;
 use Nowo\LegalKitBundle\Header\LegalPublicHeader;
 use Nowo\LegalKitBundle\Locale\LegalLocales;
 use Nowo\LegalKitBundle\Routing\LegalRouteLoader;
+use Nowo\LegalKitBundle\Settings\LegalKitConfigProviderInterface;
 use Psr\EventDispatcher\EventDispatcherInterface;
 use Symfony\Component\HttpFoundation\RedirectResponse;
 use Symfony\Component\HttpFoundation\Request;
@@ -40,6 +41,11 @@ use function substr;
  * validated by an `ETag` over the brand version and the rendered body instead of `Last-Modified`: a renamed brand
  * never answers 304 with the old name. Without a provider the headers are those of 1.5.
  *
+ * 1.16 (REQ-RUNTIME-004): both lifetimes are asked from {@see LegalKitConfigProviderInterface} on every page view, so a
+ * value saved in the database applies to the next request. Whether shared caches may store a page stays env-only: the
+ * shared lifetime from the port applies only while the configured `public.cache.shared_max_age` is above 0, so a
+ * stored value can shorten or switch off shared caching but never switch it on.
+ *
  * @author Héctor Franco Aceituno <hectorfranco@nowo.tech>
  * @copyright 2026 Nowo.tech
  */
@@ -62,6 +68,7 @@ final readonly class LegalPageController
      * @param string|null $proseClass `public.prose_class`
      * @param LegalBrand|null $brand Brand provider consumer (null with `brand.mode: off` or without brand-contracts)
      * @param LegalPublicHeader|null $header The optional public header (`public.header`, MUX-150)
+     * @param LegalKitConfigProviderInterface|null $settings Runtime settings port (1.16); null = `$maxAge` / `$sharedMaxAge`
      */
     public function __construct(
         private LegalPageCatalogInterface $catalog,
@@ -78,6 +85,7 @@ final readonly class LegalPageController
         private ?string $proseClass = null,
         private ?LegalBrand $brand = null,
         private ?LegalPublicHeader $header = null,
+        private ?LegalKitConfigProviderInterface $settings = null,
     ) {
     }
 
@@ -168,16 +176,21 @@ final readonly class LegalPageController
         // The optional header (1.7) drops the sign-in link for a signed-in user: that variant stays private even
         // without a session (HTTP basic, stateless authenticators), so a shared cache only ever stores the guest one.
         $userVariant = $this->header?->hidesSignInForCurrentUser() ?? false;
-        if ($this->sharedMaxAge > 0 && !$request->hasPreviousSession() && !$userVariant) {
+        // REQ-RUNTIME-004: the lifetimes come from the port on every view; the switch for shared caches stays the
+        // configured value (env-only), so a value from the database can never make a private page public.
+        $settings     = $this->settings?->current();
+        $maxAge       = $settings->maxAge ?? $this->maxAge;
+        $sharedMaxAge = $this->sharedMaxAge > 0 ? ($settings->sharedMaxAge ?? $this->sharedMaxAge) : 0;
+        if ($sharedMaxAge > 0 && !$request->hasPreviousSession() && !$userVariant) {
             $response->setPublic();
-            $response->setSharedMaxAge($this->sharedMaxAge);
+            $response->setSharedMaxAge($sharedMaxAge);
             // Opt-in shared cache: keep these headers even when the layout touched the session (flashes).
             $response->headers->set(AbstractSessionListener::NO_AUTO_CACHE_CONTROL_HEADER, 'true');
         } else {
             $response->setPrivate();
         }
-        if ($this->maxAge > 0) {
-            $response->setMaxAge($this->maxAge);
+        if ($maxAge > 0) {
+            $response->setMaxAge($maxAge);
         }
         $brand = $this->brand?->current();
         if ($brand instanceof Brand) {

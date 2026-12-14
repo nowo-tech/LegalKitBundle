@@ -120,3 +120,9 @@ acceptance:
   submit_accept: "Accetta e continua"
   submit_continue: "Continua"
   sign_out: "Esci"
+settings:
+  legal_kit:
+    label: "Impostazioni di esecuzione di Legal Kit"
+    intro: "Durata della cache delle pagine legali pubbliche. Lascia un campo vuoto per usare la configurazione del bundle."
+    cache_max_age: "Durata della cache del browser di una pagina legale (secondi, 0–31536000; 0 = nessuna)"
+    cache_shared_max_age: "Durata della cache condivisa di una pagina legale (secondi, 0–31536000; 0 = privata). Si applica solo se la configurazione consente la cache condivisa."
