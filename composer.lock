@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "5cd8360f2cb410ff2e8e8550cd5c04ba",
+    "content-hash": "28f513ec12e34545f37946f3720dd8b6",
     "packages": [
         {
             "name": "doctrine/collections",
@@ -1142,21 +1142,21 @@
         },
         {
             "name": "nowo-tech/form-kit-bundle",
-            "version": "v2.25.2",
+            "version": "v2.25.3",
             "source": {
                 "type": "git",
                 "url": "https://github.com/nowo-tech/FormKitBundle.git",
-                "reference": "da680b3eaf0627a906f4c5bcae8481adfb9dbd55"
+                "reference": "66c107d6e1ddad81999268b34910f4bce386c2a4"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/nowo-tech/FormKitBundle/zipball/da680b3eaf0627a906f4c5bcae8481adfb9dbd55",
-                "reference": "da680b3eaf0627a906f4c5bcae8481adfb9dbd55",
+                "url": "https://api.github.com/repos/nowo-tech/FormKitBundle/zipball/66c107d6e1ddad81999268b34910f4bce386c2a4",
+                "reference": "66c107d6e1ddad81999268b34910f4bce386c2a4",
                 "shasum": ""
             },
             "require": {
                 "doctrine/collections": "^2.2 || ^3.0",
-                "php": ">=8.2 <8.6",
+                "php": ">=8.2 <8.7",
                 "symfony/asset": "^7.4 || ^8.0",
                 "symfony/config": "^7.4 || ^8.0",
                 "symfony/dependency-injection": "^7.4 || ^8.0",
@@ -1255,7 +1255,7 @@
                     "type": "github"
                 }
             ],
-            "time": "2026-11-26T12:47:35+00:00"
+            "time": "2026-12-13T16:18:30+00:00"
         },
         {
             "name": "nowo-tech/migrations-kit-contracts",
@@ -1517,16 +1517,16 @@
         },
         {
             "name": "nowo-tech/ui-kit-bundle",
-            "version": "v2.82.0",
+            "version": "v2.83.0",
             "source": {
                 "type": "git",
                 "url": "https://github.com/nowo-tech/UiKitBundle.git",
-                "reference": "f2541bd97cd07663a389de047915d993eb5d50c4"
+                "reference": "bcf299711c064446ef3b25b1de98280cf7e7063d"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/nowo-tech/UiKitBundle/zipball/f2541bd97cd07663a389de047915d993eb5d50c4",
-                "reference": "f2541bd97cd07663a389de047915d993eb5d50c4",
+                "url": "https://api.github.com/repos/nowo-tech/UiKitBundle/zipball/bcf299711c064446ef3b25b1de98280cf7e7063d",
+                "reference": "bcf299711c064446ef3b25b1de98280cf7e7063d",
                 "shasum": ""
             },
             "require": {
@@ -1547,7 +1547,7 @@
             },
             "require-dev": {
                 "friendsofphp/php-cs-fixer": "^3.0",
-                "igor-php/igor-php": "^0.9.7 || ^0.10.0 || ^0.11.0",
+                "igor-php/igor-php": "^0.9.7 || ^0.10.0 || ^0.11.0 || ^0.12.0",
                 "nowo-tech/brand-contracts": "^1.0",
                 "nowo-tech/phpstan-frankenphp": "^1.0",
                 "phpstan/extension-installer": "^1.0",
@@ -1616,7 +1616,7 @@
                 "issues": "https://github.com/nowo-tech/UiKitBundle/issues",
                 "source": "https://github.com/nowo-tech/UiKitBundle"
             },
-            "time": "2026-12-03T03:20:08+00:00"
+            "time": "2026-12-13T16:37:00+00:00"
         },
         {
             "name": "psr/cache",
@@ -7343,16 +7343,16 @@
         },
         {
             "name": "nowo-tech/cookie-consent-bundle",
-            "version": "v1.36.1",
+            "version": "v2.0.0",
             "source": {
                 "type": "git",
                 "url": "https://github.com/nowo-tech/CookieConsentBundle.git",
-                "reference": "0d8c55f8a2288b0646fed4df4c183c9b98129e01"
+                "reference": "a54e7bd3f0a59c359cd14f2870f96dc89bda7884"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/nowo-tech/CookieConsentBundle/zipball/0d8c55f8a2288b0646fed4df4c183c9b98129e01",
-                "reference": "0d8c55f8a2288b0646fed4df4c183c9b98129e01",
+                "url": "https://api.github.com/repos/nowo-tech/CookieConsentBundle/zipball/a54e7bd3f0a59c359cd14f2870f96dc89bda7884",
+                "reference": "a54e7bd3f0a59c359cd14f2870f96dc89bda7884",
                 "shasum": ""
             },
             "require": {
@@ -7383,7 +7383,7 @@
             },
             "require-dev": {
                 "friendsofphp/php-cs-fixer": "^3.0",
-                "igor-php/igor-php": "^0.10.0",
+                "igor-php/igor-php": "^0.11.0",
                 "nowo-tech/phpstan-frankenphp": "^1.0",
                 "nowo-tech/user-kit-bundle": "^1.14",
                 "phpstan/phpstan": "^2.0",
@@ -7439,7 +7439,7 @@
                 "issues": "https://github.com/nowo-tech/CookieConsentBundle/issues",
                 "source": "https://github.com/nowo-tech/CookieConsentBundle"
             },
-            "time": "2026-11-23T14:50:16+00:00"
+            "time": "2026-11-25T07:53:41+00:00"
         },
         {
             "name": "nowo-tech/outbound-url-guard-bundle",
