@@ -5,6 +5,7 @@ This guide lists the changes integrators must apply when upgrading between versi
 ## Table of contents
 
 - [Unreleased](#unreleased)
+- [To 1.16.1](#to-1161)
 - [To 1.16.0](#to-1160)
   - [Runtime settings (REQ-RUNTIME-004, 1.16)](#runtime-settings-req-runtime-004-116)
 - [To 1.15.4](#to-1154)
@@ -44,6 +45,14 @@ This guide lists the changes integrators must apply when upgrading between versi
   - [Deprecations (removed in 2.0)](#deprecations-removed-in-20)
 
 ## Unreleased
+
+## To 1.16.1
+
+From **1.16.0**:
+
+```bash
+composer update nowo-tech/legal-kit-bundle
+```
 
 With `public.cache.max_age: 0` (the default) a `cache_max_age` stored in Instance Settings no longer adds `max-age`; set
 the configured value above 0 to allow a stored one (it can then only shorten or zero it). No other change.
