@@ -8,6 +8,8 @@ use Doctrine\Bundle\DoctrineBundle\DependencyInjection\Configuration as Doctrine
 use Nowo\Brand\Contract\BrandProviderInterface;
 use Nowo\Ckeditor5EditorBundle\Form\Ckeditor5EditorType;
 use Nowo\Ckeditor5EditorBundle\Security\AllowlistCkeditor5HtmlSanitizer;
+use Nowo\InstanceSettingsBundle\NowoInstanceSettingsBundle;
+use Nowo\InstanceSettingsBundle\Settings\InstanceSettingsInterface;
 use Nowo\LegalKitBundle\Acceptance\AcceptanceRequestMatcher;
 use Nowo\LegalKitBundle\Acceptance\CurrentLegalSubject;
 use Nowo\LegalKitBundle\Acceptance\LegalAcceptanceExemptionInterface;
@@ -61,6 +63,10 @@ use Nowo\LegalKitBundle\Routing\LegalRouteLoader;
 use Nowo\LegalKitBundle\Sanitizer\LegalHtmlSanitizerInterface;
 use Nowo\LegalKitBundle\Seed\LegalSeedProviderInterface;
 use Nowo\LegalKitBundle\Seo\LegalSitemapProvider;
+use Nowo\LegalKitBundle\Settings\ConfiguredLegalKitConfigProvider;
+use Nowo\LegalKitBundle\Settings\InstanceSettingsLegalKitConfigProvider;
+use Nowo\LegalKitBundle\Settings\LegalKitConfigProviderInterface;
+use Nowo\LegalKitBundle\Settings\LegalKitRuntimeSettingsSection;
 use Nowo\LegalKitBundle\Token\BuiltinTokenResolver;
 use Nowo\LegalKitBundle\Token\LegalTokenResolverInterface;
 use Nowo\LegalKitBundle\Twig\LegalKitExtension;
@@ -124,9 +130,11 @@ final class NowoLegalKitExtension extends Extension implements PrependExtensionI
 {
     /**
      * @param string $cookieConsentConfiguration CookieConsent configuration class to probe (tests pass another one)
+     * @param string $instanceSettingsInterface InstanceSettings interface to probe (tests pass another one)
      */
     public function __construct(
         private readonly string $cookieConsentConfiguration = self::COOKIE_CONSENT_CONFIGURATION,
+        private readonly string $instanceSettingsInterface = InstanceSettingsInterface::class,
     ) {
     }
 
@@ -350,6 +358,10 @@ final class NowoLegalKitExtension extends Extension implements PrependExtensionI
 
         (new PhpFileLoader($container, new FileLocator(__DIR__ . '/../Resources/config')))->load('services.php');
 
+        /** @var array{source: string} $runtimeSettings */
+        $runtimeSettings = $config['runtime_settings'];
+        $this->registerConfigProvider($container, $runtimeSettings['source'], $public['cache']['max_age'], $public['cache']['shared_max_age']);
+
         /** @var array{mode: string} $brand */
         $brand = $config['brand'];
         $this->configureBrand($container, $brand['mode']);
@@ -388,6 +400,31 @@ final class NowoLegalKitExtension extends Extension implements PrependExtensionI
                 ->setArguments([new Reference(SeoRuntime::class), new Reference(LegalLocales::class)])
                 ->addTag('kernel.event_listener', ['event' => LegalPageRenderEvent::class, 'method' => '__invoke']);
         }
+    }
+
+    /**
+     * 1.16 (REQ-RUNTIME-004): the settings port. {@see ConfiguredLegalKitConfigProvider} gets the raw configured values
+     * (an `%env(int:…)%` placeholder is resolved by the container, never cast here); with
+     * `runtime_settings.source: instance_settings` the Instance Settings provider and its `legal_kit` section are
+     * registered on top of it. The alias is set here, so a host alias in its own services wins.
+     */
+    private function registerConfigProvider(ContainerBuilder $container, string $source, mixed $maxAge, mixed $sharedMaxAge): void
+    {
+        $container->setDefinition(ConfiguredLegalKitConfigProvider::class, new Definition(ConfiguredLegalKitConfigProvider::class, [$maxAge, $sharedMaxAge]));
+        $default = ConfiguredLegalKitConfigProvider::class;
+        if ($source === 'instance_settings') {
+            if (!interface_exists($this->instanceSettingsInterface)) {
+                throw new InvalidConfigurationException('nowo_legal_kit.runtime_settings.source is "instance_settings", but nowo-tech/instance-settings-bundle is not installed. Install and enable it, or use source "config".');
+            }
+            $container->setDefinition(InstanceSettingsLegalKitConfigProvider::class, new Definition(InstanceSettingsLegalKitConfigProvider::class, [
+                new Reference(InstanceSettingsInterface::class),
+                new Reference(ConfiguredLegalKitConfigProvider::class),
+                new Reference('logger', ContainerInterface::NULL_ON_INVALID_REFERENCE),
+            ]));
+            $container->setDefinition(LegalKitRuntimeSettingsSection::class, (new Definition(LegalKitRuntimeSettingsSection::class))->addTag(NowoInstanceSettingsBundle::SECTION_TAG));
+            $default = InstanceSettingsLegalKitConfigProvider::class;
+        }
+        $container->setAlias(LegalKitConfigProviderInterface::class, $default)->setPublic(true);
     }
 
     /**

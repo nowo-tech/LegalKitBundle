@@ -21,6 +21,9 @@
 - [Doctrine table prefix](#doctrine-table-prefix)
 - [Conflict answer (1.14)](#conflict-answer-114)
 - [Timeouts](#timeouts)
+- [Runtime settings (REQ-RUNTIME-004)](#runtime-settings-req-runtime-004)
+  - [Settings table](#settings-table)
+  - [Serving them from the database](#serving-them-from-the-database)
 
 The tree is strict (unknown keys fail the container build) and validated at compile time (REQ-SF-006).
 
@@ -86,7 +89,7 @@ nowo_legal_kit:
             logo: true                    # the brand provider's light logo (<img>) instead of the name
             home: /                       # route name, root-relative path or http(s) URL; null = brand not linked
             sign_in: null                 # route name, root-relative path or http(s) URL; null = no link
-        cache: { max_age: 0, shared_max_age: 0 }
+        cache: { max_age: 0, shared_max_age: 0 }   # 1.16: asked from the settings port on every view (REQ-RUNTIME-004)
     web_ui:
         enabled: true
         path_prefix: /admin/legal
@@ -107,6 +110,8 @@ nowo_legal_kit:
         status: null                      # 409 or 503; null = transaction-doctrine's conflict_response, else 409
         retry_after: null                 # seconds of a CONFLICT_001 answer; null = transaction-doctrine's, else 1
         commit_tracking: bundle           # bundle | all | off (ignored when transaction-doctrine's commit_detection is on)
+    runtime_settings:                     # 1.16 (REQ-RUNTIME-004), env-only
+        source: config                    # config | instance_settings
 ```
 
 ## Locales
@@ -206,7 +211,9 @@ identity set `builtin_markers: false` and list their own `extra_markers`. Unreso
 ## Public pages and cache
 
 `Cache-Control: private` by default; `shared_max_age > 0` makes the response public with `s-maxage`. `Last-Modified`
-follows the stored row. `layout_template` replaces the UiKit guest layout for these pages only.
+follows the stored row. Since 1.16 both lifetimes are asked from the [settings port](#runtime-settings-req-runtime-004)
+on every view (clamped to 0..31536000 s); a value from the port can shorten or switch off shared caching, never switch
+it on. `layout_template` replaces the UiKit guest layout for these pages only.
 
 `public.prose_class` adds classes to the public `<article class="nowo-legal-doc">`: the host's own prose classes, or
 `nowo-legal-doc--typography`, the bundle's document typography (loaded with `css/nowo-legal-kit.css`):
@@ -370,3 +377,70 @@ With `commit_detection` on, the bundle reuses transaction-doctrine's ledger and 
 
 The bundle makes no outbound HTTP request and starts no process (REQ-RUNTIME-001 not applicable); OutboundUrlGuard is
 used without DNS resolution.
+
+## Runtime settings (REQ-RUNTIME-004)
+
+Since 1.16 the two env-style settings that are not security controls or wiring are served by one port,
+`Nowo\LegalKitBundle\Settings\LegalKitConfigProviderInterface::current(): LegalKitConfig`. The public page controller
+asks it on every page view, never when the container is built, so a value saved in the database applies to the next
+request without a cache clear or a worker restart (FrankenPHP worker mode, no kernel reset). `LegalKitConfig` clamps
+every value to 0..31536000 seconds and turns a value that is not an integer into 0 (no caching): a provider is never
+trusted. The same list is exposed in code as `LegalKitSettings::SETTINGS` / `settings()`, and
+`LegalKitSettings::runtimeKeys()` lists the keys the port serves.
+
+**Shared caching stays an env-only switch.** Whether a shared cache (CDN, reverse proxy) may store a legal page at all is
+decided by the configured `public.cache.shared_max_age`: only while it is above 0 does the shared lifetime from the port
+apply. A stored value can shorten the lifetime or switch shared caching off (0), never switch it on for a host that
+configured private pages (the layout may show the signed-in user).
+
+### Settings table
+
+**Served by the port (may come from the database).** The key is the Instance Settings field of the `legal_kit` section.
+
+| Key | Configuration | Type and range | Default | Secret | Env-only |
+| --- | --- | --- | --- | --- | --- |
+| `cache_max_age` | `public.cache.max_age` | int, 0..31536000 s (a stored non-integer falls back to the configured value) | `0` | no | no |
+| `cache_shared_max_age` | `public.cache.shared_max_age` | int, 0..31536000 s; applies only while the configured value is above 0 | `0` | no | no (the on/off switch is the configured value) |
+
+**Env-only (rule 6): read when the container is built, never from the database.** The bundle owns no secret and makes
+no outbound request.
+
+| Key | Why env-only |
+| --- | --- |
+| `runtime_settings.source` | selects the provider (wiring) |
+| `locales`, `default_locale`, `routing.*` (`path_prefix`, `default_locale_style`, `legacy_admin_aliases`), `pages.*` (`path`, `enabled`, `nav`, `seed_template`, `acceptance`) | routes and their requirements are built when the container is compiled (`locales` may already be a runtime `%parameter%`) |
+| `brand_name`, `brand` (`mode`) | the `%brand%` fallback and the brand-provider wiring; a runtime brand already comes from a `nowo-tech/brand-contracts` provider (for example the Instance Settings brand bridge) |
+| `seed.*` (`materialize`, `fallback_locale`, `date`, `revision`, `snapshots_dir`) | seed text and its revision: part of the evidence hash of an acceptance, and `snapshots_dir` is a path on disk |
+| `versioning.*` (`enabled`, `publisher_checker`), `acceptance.*` (`enabled`, `enforce`, `subject_resolver`, `exempt_routes`, `exempt_paths`, `context_cookies`, `non_html`, `default_target`, `logout_route`, `layout_template`, `template`, `cache_pool`, `action_log`), `personal_data.*` (`enabled`, `subject_resolver`) | **security controls** and table mappings: who must re-accept, which requests the gate lets through, who may publish, GDPR erasure |
+| `editor.*` (`type`, `ckeditor5_profile`), `sanitizer.*` (`outbound_url_guard`, `ckeditor5_first_pass`, `allowed_elements`, `heading_anchors`), `placeholders.*` (`builtin_markers`, `extra_markers`) | **security controls**: what HTML a stored legal text may contain, and the SSRF / private-URL switch |
+| `security.*` (`access_roles`, `access_checker`, `allow_unauthenticated`) | **security controls**: who may open the admin UI |
+| `web_ui.*` (`enabled`, `path_prefix`, `layout_template`, `templates.*`), `public.layout_template`, `public.header.*` (`enabled`, `logo`, `home`, `sign_in`) | existence of routes and templates, and link targets validated when the container is built |
+| `public.prose_class` | presentation (validated class list) |
+| `seo.*` (`sitemap`, `head`), `cookie_consent.prepend_routes`, `console.legacy_aliases` | integration wiring with other bundles and commands |
+| `doctrine.*` (`table_prefix`, `blame`, `accepted_user_classes`, `entity_manager`, `private_entity_manager`, `connection`) | database wiring: connection, entity manager, table prefix, blame columns |
+| `conflict_response.*` (`status`, `retry_after`, `commit_tracking`) | how the lock-conflict answer and the commit tracking are wired |
+
+### Serving them from the database
+
+- **Do nothing**: the configuration (and the `%env()%` values in it) serves the settings, exactly as in 1.15.
+- **Instance Settings** (`nowo-tech/instance-settings-bundle` `^1.25` installed and enabled):
+
+  ```yaml
+  nowo_legal_kit:
+      runtime_settings:
+          source: instance_settings
+  ```
+
+  The `legal_kit` section appears in the settings admin (7 languages). A field left empty falls back to the
+  configuration; a stored value outside its range is clamped; a store that cannot be read falls back to the
+  configuration (the warning carries the exception class only). Without the bundle the build fails.
+- **Your own store**: alias the port to your service (no other override is needed):
+
+  ```yaml
+  services:
+      Nowo\LegalKitBundle\Settings\LegalKitConfigProviderInterface: '@App\Legal\DbLegalKitConfigProvider'
+  ```
+
+  Return a `LegalKitConfig`; the bundle clamps it again and still only lets the shared lifetime apply while the
+  configuration allows shared caching. Keep the implementation worker-safe: no memo across requests, or reset it on
+  `kernel.reset`.

@@ -120,3 +120,9 @@ acceptance:
   submit_accept: "Accepteren en doorgaan"
   submit_continue: "Doorgaan"
   sign_out: "Afmelden"
+settings:
+  legal_kit:
+    label: "Runtime-instellingen van Legal Kit"
+    intro: "Cacheduur van de openbare juridische pagina's. Laat een veld leeg om de bundleconfiguratie te gebruiken."
+    cache_max_age: "Browsercacheduur van een juridische pagina (seconden, 0–31536000; 0 = geen)"
+    cache_shared_max_age: "Gedeelde cacheduur van een juridische pagina (seconden, 0–31536000; 0 = privé). Geldt alleen zolang de configuratie gedeelde caching toestaat."
