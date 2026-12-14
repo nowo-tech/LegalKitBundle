@@ -5,6 +5,7 @@ This guide lists the changes integrators must apply when upgrading between versi
 ## Table of contents
 
 - [Unreleased](#unreleased)
+- [To 1.16.0](#to-1160)
   - [Runtime settings (REQ-RUNTIME-004, 1.16)](#runtime-settings-req-runtime-004-116)
 - [To 1.15.4](#to-1154)
 - [To 1.15.3](#to-1153)
@@ -43,6 +44,14 @@ This guide lists the changes integrators must apply when upgrading between versi
   - [Deprecations (removed in 2.0)](#deprecations-removed-in-20)
 
 ## Unreleased
+
+## To 1.16.0
+
+From **1.15.4**:
+
+```bash
+composer update nowo-tech/legal-kit-bundle
+```
 
 ### Runtime settings (REQ-RUNTIME-004, 1.16)
 
