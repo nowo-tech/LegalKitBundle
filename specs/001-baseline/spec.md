@@ -2,7 +2,7 @@
 
 **Package**: `nowo-tech/legal-kit-bundle`
 **Status**: Active (1.0.0)
-**Last reviewed**: 2026-10-18
+**Last reviewed**: 2026-12-17
 **Origin**: Symfony Beacon spec `155-legal-kit-bundle` (approved 2026-10-18, Q1–Q12 recommended answers)
 **Inventory**: [`code-inventory.md`](code-inventory.md) — 100% of the production units under `src/`.
 
@@ -161,6 +161,10 @@ console names as deprecated aliases).
 
 - **FR-120** Conflict answer (rule 6): `LegalKitConflictListener` answers a lock conflict on the bundle's routes with 409 (`conflict_response.status`, or 503) + `X-Conflict-Code` `CONFLICT_001` + `Retry-After`, or `CONFLICT_002` without `Retry-After` after a commit earlier in the request (transaction-doctrine's request mark, else the bundle's commit-tracking middleware, scoped to the bundle's connection by `AfterCommitMiddlewarePass`); an admin unique-key refusal is a domain 409 `LEGAL_KIT_DUPLICATE_KEY`; unique violations elsewhere and lost connections are not mapped.
 - **FR-121** Acceptance evidence: the acceptance batch checks, inside its transaction, that every offered page is still at the offered version (uncached); otherwise `StaleLegalOfferException` and nothing is recorded, and the re-acceptance page shows the current offer.
+
+### Runtime settings (REQ-RUNTIME-004, 1.16)
+
+- **FR-122** Runtime settings port: `LegalKitConfigProviderInterface::current(): LegalKitConfig` serves the settings that may change without a deploy; `ConfiguredLegalKitConfigProvider` (bundle configuration and env) is the default, `InstanceSettingsLegalKitConfigProvider` and the `legal_kit` section (`LegalKitRuntimeSettingsSection`) serve them from the database with `runtime_settings.source: instance_settings`, every empty field falling back to the configuration; `LegalKitSettings` catalogues the settings (`source: port` vs env-only `source: config`). A `cache_max_age` from the database never turns on shared caching (audit ZJT-L1, 1.16.1).
 
 ### Public header and sanitiser limits
 
