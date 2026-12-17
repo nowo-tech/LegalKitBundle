@@ -9,7 +9,7 @@
         "php": ">=8.4.1,<8.6",
         "doctrine/doctrine-bundle": "^2.13 || ^3.0",
         "doctrine/orm": "^3.3",
-        "nowo-tech/audit-kit-bundle": "^1.7",
+        "nowo-tech/audit-kit-bundle": "^2.1",
         "nowo-tech/ckeditor5-editor-bundle": "^1.9",
         "nowo-tech/cookie-consent-bundle": "^1.17",
         "nowo-tech/form-kit-bundle": "^2.22",
