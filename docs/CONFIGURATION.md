@@ -19,6 +19,8 @@
 - [Integrations](#integrations)
 - [Console](#console)
 - [Doctrine table prefix](#doctrine-table-prefix)
+- [Doctrine entity manager](#doctrine-entity-manager)
+- [Doctrine blame](#doctrine-blame)
 - [Conflict answer (1.14)](#conflict-answer-114)
 - [Timeouts](#timeouts)
 - [Runtime settings (REQ-RUNTIME-004)](#runtime-settings-req-runtime-004)

@@ -1,8 +1,8 @@
 # Legal Kit Bundle — baseline code inventory
 
 **Package**: `nowo-tech/legal-kit-bundle`  
-**Last audited**: 2026-11-19  
-**Production units**: **82/82**  
+**Last audited**: 2026-12-17 (1.16.1: 181/181 against `git ls-files src`; the six `src/Settings/` files of 1.16 added)  
+**Production units**: **181/181**  
 **Audit command**: `find src -type f \( -name '*.php' -o -name '*.twig' -o -name '*.yaml' -o -name '*.css' \) | wc -l`
 
 ## Scope notes
@@ -32,7 +32,8 @@
 | Architecture bar (entity manager, after-commit, actor ids, ports) | 25 |
 | Public header, sanitiser limits and validator messages | 11 |
 | Concurrency (REQ-RUNTIME-003) | 2 |
-| **Total** | **175** |
+| Runtime settings (REQ-RUNTIME-004, 1.16) | 6 |
+| **Total** | **181** |
 
 
 ## Bundle, configuration & DI
@@ -314,6 +315,19 @@ Requirements: FR-120, FR-121.
 | --- | --- |
 | `src/EventSubscriber/LegalKitConflictListener.php` | 409 / 503 + CONFLICT_001 / CONFLICT_002 on the bundle's routes; admin duplicate key = domain 409 (FR-120) |
 | `src/Acceptance/StaleLegalOfferException.php` | An offer whose version is no longer current records nothing (FR-121) |
+
+## Runtime settings (REQ-RUNTIME-004, 1.16)
+
+Requirements: FR-122.
+
+| File | Role |
+| --- | --- |
+| `src/Settings/LegalKitConfigProviderInterface.php` | The port: `current(): LegalKitConfig`, one worker-safe snapshot of the runtime settings (FR-122) |
+| `src/Settings/LegalKitConfig.php` | The runtime settings value object, clamped ranges (FR-122) |
+| `src/Settings/ConfiguredLegalKitConfigProvider.php` | Default provider: bundle configuration and env (the 1.15 behaviour) (FR-122) |
+| `src/Settings/InstanceSettingsLegalKitConfigProvider.php` | Provider of `runtime_settings.source: instance_settings`: the `legal_kit` Instance Settings section over the configuration (FR-122) |
+| `src/Settings/LegalKitRuntimeSettingsSection.php` | The `legal_kit` Instance Settings section (fields, ranges, 7 languages) (FR-122) |
+| `src/Settings/LegalKitSettings.php` | Catalogue of the settings with type, default, secret flag and `source: port` / `config` (FR-122) |
 
 ## Translations
 
