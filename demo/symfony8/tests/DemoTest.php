@@ -39,7 +39,7 @@ final class DemoTest extends WebTestCase
     {
         $this->client->request('GET', '/');
         self::assertResponseIsSuccessful();
-        self::assertSelectorExists('[data-testid="demo-footer"] [data-nowo-legal-link="privacy"]');
+        self::assertSelectorExists('footer[role="contentinfo"] [data-nowo-legal-link="privacy"]');
 
         $this->client->request('GET', '/legal/privacy');
         self::assertResponseIsSuccessful();
