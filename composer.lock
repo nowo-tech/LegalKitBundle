@@ -7337,20 +7337,20 @@
         },
         {
             "name": "nowo-tech/ckeditor5-editor-bundle",
-            "version": "v1.14.1",
+            "version": "v1.14.2",
             "source": {
                 "type": "git",
                 "url": "https://github.com/nowo-tech/CKEditor5EditorBundle.git",
-                "reference": "6ada3f0a40b5776bdb9ab9e99bd1f4aa9b6e0d47"
+                "reference": "d4170286d5136c06b30dc8e7acbf83c025907313"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/nowo-tech/CKEditor5EditorBundle/zipball/6ada3f0a40b5776bdb9ab9e99bd1f4aa9b6e0d47",
-                "reference": "6ada3f0a40b5776bdb9ab9e99bd1f4aa9b6e0d47",
+                "url": "https://api.github.com/repos/nowo-tech/CKEditor5EditorBundle/zipball/d4170286d5136c06b30dc8e7acbf83c025907313",
+                "reference": "d4170286d5136c06b30dc8e7acbf83c025907313",
                 "shasum": ""
             },
             "require": {
-                "php": ">=8.2 <8.6",
+                "php": ">=8.2 <8.7",
                 "symfony/asset": "^7.4 || ^8.0",
                 "symfony/config": "^7.4 || ^8.0",
                 "symfony/dependency-injection": "^7.4 || ^8.0",
@@ -7366,7 +7366,7 @@
             },
             "require-dev": {
                 "friendsofphp/php-cs-fixer": "^3.0",
-                "igor-php/igor-php": "^0.10.0 || ^0.11.0",
+                "igor-php/igor-php": "^0.10.0 || ^0.11.0 || ^0.12.0",
                 "nowo-tech/phpstan-frankenphp": "^1.0",
                 "phpstan/extension-installer": "^1.0",
                 "phpstan/phpstan": "^2.0",
@@ -7418,7 +7418,7 @@
                 "issues": "https://github.com/nowo-tech/CKEditor5EditorBundle/issues",
                 "source": "https://github.com/nowo-tech/CKEditor5EditorBundle"
             },
-            "time": "2026-11-26T12:46:35+00:00"
+            "time": "2026-12-13T16:13:25+00:00"
         },
         {
             "name": "nowo-tech/cookie-consent-bundle",
