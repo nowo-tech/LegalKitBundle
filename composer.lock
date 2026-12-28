@@ -7424,16 +7424,16 @@
         },
         {
             "name": "nowo-tech/cookie-consent-bundle",
-            "version": "v2.0.0",
+            "version": "v2.0.1",
             "source": {
                 "type": "git",
                 "url": "https://github.com/nowo-tech/CookieConsentBundle.git",
-                "reference": "a54e7bd3f0a59c359cd14f2870f96dc89bda7884"
+                "reference": "1796e5768e2570b57d734ada11dfb83d208f0a4a"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/nowo-tech/CookieConsentBundle/zipball/a54e7bd3f0a59c359cd14f2870f96dc89bda7884",
-                "reference": "a54e7bd3f0a59c359cd14f2870f96dc89bda7884",
+                "url": "https://api.github.com/repos/nowo-tech/CookieConsentBundle/zipball/1796e5768e2570b57d734ada11dfb83d208f0a4a",
+                "reference": "1796e5768e2570b57d734ada11dfb83d208f0a4a",
                 "shasum": ""
             },
             "require": {
@@ -7444,7 +7444,7 @@
                 "nowo-tech/transaction-contract": "^1.0",
                 "nowo-tech/transaction-doctrine": "^1.9.2",
                 "nowo-tech/ui-kit-bundle": "^2.5.1",
-                "php": ">=8.2 <8.6",
+                "php": ">=8.2 <8.7",
                 "psr/clock": "^1.0",
                 "psr/log": "^1.0 || ^2 || ^3",
                 "symfony/form": "^7.4 || ^8.0",
@@ -7520,7 +7520,7 @@
                 "issues": "https://github.com/nowo-tech/CookieConsentBundle/issues",
                 "source": "https://github.com/nowo-tech/CookieConsentBundle"
             },
-            "time": "2026-11-25T07:53:41+00:00"
+            "time": "2026-12-13T16:26:33+00:00"
         },
         {
             "name": "nowo-tech/doctrine-encrypt-bundle",
