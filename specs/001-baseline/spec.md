@@ -4,7 +4,8 @@
 **Status**: Active (1.0.0)
 **Last reviewed**: 2026-12-17
 **Origin**: host application spec `155-legal-kit-bundle` (approved 2026-10-18, Q1–Q12 recommended answers)
-**Inventory**: [`code-inventory.md`](code-inventory.md) — 100% of the production units under `src/`.
+**Inventory**: [`code-inventory.md`](code-inventory.md) — 100% of the production units under `src/`.  
+**Integrator specification**: [`docs/SPEC-DRIVEN-DEVELOPMENT.md`](../../docs/SPEC-DRIVEN-DEVELOPMENT.md)
 
 ## Summary
 
