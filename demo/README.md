@@ -27,7 +27,7 @@ Default URL: **http://localhost:8167** (`PORT` in `demo/symfony8/.env.example`).
 | `make -C demo/symfony8 up` | Build, install dependencies, publish assets, create the schema and the admin |
 | `make -C demo/symfony8 down` | Stop containers |
 | `make -C demo/symfony8 setup` | `doctrine:schema:update --force` + `app:demo:setup` (bundles ship no migrations) |
-| `make -C demo/symfony8 test` | Sync the bundle, run the demo PHPUnit tests (incl. the MySQL schema adoption test with Beacon's DDL) |
+| `make -C demo/symfony8 test` | Sync the bundle, run the demo PHPUnit tests (incl. the MySQL schema adoption test with the host application's DDL) |
 | `make -C demo/symfony8 test-e2e` | Playwright: footer, seed pages per locale, admin edit in CKEditor, banner, restore — needs `up` |
 | `make -C demo/symfony8 demo-screenshots` | Regenerate `docs/images/demo/*.webp` (README images) |
 | `make demo-smoke` | From the bundle root: boot the demo and assert HTTP 200 (REQ-TEST-011) |
