@@ -224,7 +224,7 @@ ALTER TABLE legal_document RENAME INDEX idx_5e3f1c4b8b3e3c1a TO idx_legal_docume
 ALTER TABLE legal_document RENAME INDEX idx_5e3f1c4b3a3b5f2d TO idx_legal_document_updated_by;
 ```
 
-(MySQL index names are case-insensitive: Beacon's `IDX_legal_document_created_by` already matches.)
+(MySQL index names are case-insensitive: the host application's `IDX_legal_document_created_by` already matches.)
 
 5. Replace references: `admin_legal_*` route names keep working through deprecated aliases (`nowo_legal_kit_admin_*`
    is the new name), `app:legal:check-placeholders` and `app:ops-seed:adapt-legal` are aliases of

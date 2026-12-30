@@ -23,7 +23,7 @@ There is no separate executable spec language (for example Gherkin); Spec Kit sp
 
 ## User stories
 
-The IDs match the user scenarios of the baseline spec ([`specs/001-baseline/spec.md`](../specs/001-baseline/spec.md#user-scenarios)), where each has Given/When/Then acceptance criteria. They come from the Beacon spec 155 that extracted the kit.
+The IDs match the user scenarios of the baseline spec ([`specs/001-baseline/spec.md`](../specs/001-baseline/spec.md#user-scenarios)), where each has Given/When/Then acceptance criteria. They come from the host application spec 155 that extracted the kit.
 
 | ID | Story | Integrator docs |
 | --- | --- | --- |

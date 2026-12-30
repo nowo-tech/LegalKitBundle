@@ -3,12 +3,12 @@
 **Package**: `nowo-tech/legal-kit-bundle`
 **Status**: Active (1.0.0)
 **Last reviewed**: 2026-12-17
-**Origin**: Symfony Beacon spec `155-legal-kit-bundle` (approved 2026-10-18, Q1–Q12 recommended answers)
+**Origin**: host application spec `155-legal-kit-bundle` (approved 2026-10-18, Q1–Q12 recommended answers)
 **Inventory**: [`code-inventory.md`](code-inventory.md) — 100% of the production units under `src/`.
 
 ## Summary
 
-Operator-editable legal pages for Symfony, extracted from Beacon's `src/Shared/Legal` (spec 115) and the five
+Operator-editable legal pages for Symfony, extracted from the host application's `src/Shared/Legal` (spec 115) and the five
 applications that copied it (english-path, sms-bridge, open-agendesk-v2, podologiapriego-web, nowo-tech-web). The
 bundle gives integrators:
 
@@ -60,7 +60,7 @@ used without touching bundle templates; the editor keeps the raw tokens.
 
 ### US-07 — Adoption without migration (P1)
 
-**Given** an application with Beacon's `legal_document` table, **when** it replaces its copy by the bundle,
+**Given** an application with the host application's `legal_document` table, **when** it replaces its copy by the bundle,
 **then** `doctrine:schema:update --dump-sql` is empty for the table and route names / URLs are unchanged (old admin and
 console names as deprecated aliases).
 
@@ -189,7 +189,7 @@ console names as deprecated aliases).
 
 - **SC-01** The inventory count equals the production units under `src/`.
 - **SC-02** PHPUnit line coverage ≥ 99% (target 100%).
-- **SC-03** Schema adoption tests (SQLite in the bundle, MySQL 8.4 with Beacon's DDL in the demo) find no change.
+- **SC-03** Schema adoption tests (SQLite in the bundle, MySQL 8.4 with the host application's DDL in the demo) find no change.
 - **SC-04** Page contract test green for every bundle page.
 - **SC-05** Sanitiser corpus fails closed.
 

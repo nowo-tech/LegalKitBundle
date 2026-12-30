@@ -485,7 +485,7 @@ With one, and the default `nowo_legal_kit.brand: auto`:
   (a CSRF or logout token, flashes) never gets a 304 while a brand applies.
 - **The placeholder gate** (`check-placeholders`, `doctor`) counts `%brand%` as resolved when the provider answers.
 
-**symfony-beacon:** delete `App\Shared\Appearance\LegalBrandTokenResolver` once the InstanceSettings brand bridge
+**Host application:** delete `App\Shared\Appearance\LegalBrandTokenResolver` once the InstanceSettings brand bridge
 serves the brand (spec 220 B4); until then it keeps winning (host resolvers run before the built-in one).
 
 ## To 1.5.0
@@ -685,7 +685,7 @@ First release. New installations follow [INSTALLATION.md](INSTALLATION.md).
 
 ### From a legal copy (`src/Shared/Legal`)
 
-Applications that copied Beacon's legal feature switch without a data migration — see
+Applications that copied the host application's legal feature switch without a data migration — see
 [INSTALLATION.md — Adopting the bundle](INSTALLATION.md#adopting-the-bundle-from-a-legal-copy):
 
 | Before (copy) | After (bundle) |

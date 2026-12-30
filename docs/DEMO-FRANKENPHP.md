@@ -60,7 +60,7 @@ make -C demo up-symfony8
 - **CookieConsentBundle** (static inventory, no database configuration) — the cookies page renders its inventory and
   "Manage cookies" opens its modal; LegalKit prepends the legal routes to `disabled_routes`.
 - **AuditKitBundle** — `App\Entity\User` is the blame target; the action log records edits (`App\Entity\ActionLog`).
-- **Tests**: `make -C demo/symfony8 test` (PHPUnit: pages, admin edit / restore, **MySQL schema adoption** with Beacon's
+- **Tests**: `make -C demo/symfony8 test` (PHPUnit: pages, admin edit / restore, **MySQL schema adoption** with the host application's
   `legal_document` DDL), `make -C demo/symfony8 test-e2e` (Playwright), `make -C demo/symfony8 demo-screenshots`
   (README images), `make demo-smoke` from the bundle root (boot + HTTP 200, REQ-TEST-011).
 - **PHP / Symfony policy**: the demo tracks the latest PHP (8.5) and Symfony 8.1; the bundle itself supports PHP 8.3+

@@ -204,7 +204,7 @@ stylesheet). Exclude `tests/`, `demo/` and generated caches.
 find src -type f \( -name '*.php' -o -name '*.twig' -o -name '*.yaml' -o -name '*.css' \) | wc -l
 ```
 
-The **Total** row of the coverage summary in [`specs/001-baseline/code-inventory.md`](../specs/001-baseline/code-inventory.md) must match this count: **81** in **LegalKitBundle**.
+The **Total** row of the coverage summary in [`specs/001-baseline/code-inventory.md`](../specs/001-baseline/code-inventory.md) must match this count: **181** in **LegalKitBundle**.
 
 ---
 
